@@ -1,0 +1,902 @@
+[
+  {
+    "id": "earl-grey",
+    "name": "Earl Grey",
+    "category": "Black",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Bergamot", "Citrus", "Floral", "Crisp"],
+    "origin": "Blend (India / Sri Lanka)",
+    "description": "Classic black tea perfumed with bright Italian bergamot oil, lovely hot or as a London Fog.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 240, "icedFriendly": true }
+  },
+  {
+    "id": "english-breakfast",
+    "name": "English Breakfast",
+    "category": "Black",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Malt", "Toasted Bread", "Brisk", "Honey"],
+    "origin": "Assam / Ceylon / Kenya",
+    "description": "Sturdy, full-bodied morning classic that welcomes a splash of milk and a slice of buttered toast.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 240, "icedFriendly": true }
+  },
+  {
+    "id": "assam-gfop",
+    "name": "Assam Second Flush",
+    "category": "Black",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Rich Malt", "Caramel", "Fig", "Bold"],
+    "origin": "Assam, India",
+    "description": "Deep amber liquor with velvety malty sweetness that anchors crisp mornings effortlessly.",
+    "defaultBrew": { "waterTempC": 98, "steepSeconds": 240, "icedFriendly": true }
+  },
+  {
+    "id": "darjeeling-first-flush",
+    "name": "Darjeeling First Flush",
+    "category": "Black",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Muscatel", "Spring Blossom", "Green Apple", "Brisk"],
+    "origin": "West Bengal, India",
+    "description": "Bright, champagne-like Himalayan black tea with lifted floral aromatics and crisp finish.",
+    "defaultBrew": { "waterTempC": 88, "steepSeconds": 180, "icedFriendly": true }
+  },
+  {
+    "id": "darjeeling-second-flush",
+    "name": "Darjeeling Second Flush",
+    "category": "Black",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Muscat Grape", "Apricot", "Warm Spice", "Silky"],
+    "origin": "West Bengal, India",
+    "description": "Summer-picked Darjeeling celebrated for its honeyed stone-fruit richness and gentle astringency.",
+    "defaultBrew": { "waterTempC": 92, "steepSeconds": 210, "icedFriendly": true }
+  },
+  {
+    "id": "ceylon-uva",
+    "name": "Ceylon High-Grown",
+    "category": "Black",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Lemon Zest", "Brisk", "Honey", "Clean"],
+    "origin": "Sri Lanka",
+    "description": "Lively, golden-cupped black tea famous for clarity over ice and sunlit afternoons.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 210, "icedFriendly": true }
+  },
+  {
+    "id": "lapsang-souchong",
+    "name": "Lapsang Souchong",
+    "category": "Black",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Pine Smoke", "Campfire", "Dried Longan", "Savory"],
+    "origin": "Wuyi Mountains, China",
+    "description": "Smoked over pinewood fires for a crackling hearth-side cup built for snowy or stormy days.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 210, "icedFriendly": false }
+  },
+  {
+    "id": "keemun-hao-ya",
+    "name": "Keemun Mao Feng",
+    "category": "Black",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Cocoa", "Orchid", "Red Wine", "Smooth"],
+    "origin": "Anhui, China",
+    "description": "Velvety, low-astringency Chinese black tea with cocoa warmth and a whisper of orchid.",
+    "defaultBrew": { "waterTempC": 93, "steepSeconds": 210, "icedFriendly": false }
+  },
+  {
+    "id": "yunnan-golden-tip",
+    "name": "Yunnan Golden Tip",
+    "category": "Black",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Baked Yam", "Brown Sugar", "Pepper", "Velvet"],
+    "origin": "Yunnan, China",
+    "description": "Lush golden-tipped black tea brimming with comforting sweet-potato, honey, and cocoa notes.",
+    "defaultBrew": { "waterTempC": 95, "steepSeconds": 240, "icedFriendly": false }
+  },
+  {
+    "id": "irish-breakfast",
+    "name": "Irish Breakfast",
+    "category": "Black",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Dark Malt", "Toffee", "Robust", "Brisk"],
+    "origin": "Assam Blend",
+    "description": "Hearty, brisk, and unapologetically bold — shines with whole milk or oat milk on chilly mornings.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 240, "icedFriendly": false }
+  },
+  {
+    "id": "lady-grey",
+    "name": "Lady Grey",
+    "category": "Black",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Orange Peel", "Lemon", "Cornflower", "Bergamot"],
+    "origin": "Blend",
+    "description": "A softer, sunlit cousin of Earl Grey brightened with Seville orange, lemon peel, and blossoms.",
+    "defaultBrew": { "waterTempC": 94, "steepSeconds": 210, "icedFriendly": true }
+  },
+  {
+    "id": "nilgiri-frost",
+    "name": "Nilgiri Black",
+    "category": "Black",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Eucalyptus", "Plum", "Sweet Wood", "Crisp"],
+    "origin": "Tamil Nadu, India",
+    "description": "Fragrant South Indian tea that never clouds over ice and lifts afternoon energy gently.",
+    "defaultBrew": { "waterTempC": 94, "steepSeconds": 210, "icedFriendly": true }
+  },
+  {
+    "id": "russian-caravan",
+    "name": "Russian Caravan",
+    "category": "Black",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Soft Smoke", "Malt", "Toasted Nut", "Earthy"],
+    "origin": "China Blend",
+    "description": "Mellow blend of oolong, Keemun, and a whisper of pine smoke for fireside reading.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 240, "icedFriendly": false }
+  },
+  {
+    "id": "ruby-18-black",
+    "name": "Taiwanese Ruby 18",
+    "category": "Black",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Cinnamon", "Wintergreen", "Sweet Malt", "Berry"],
+    "origin": "Sun Moon Lake, Taiwan",
+    "description": "Remarkably aromatic red tea with natural hints of cooling mint, baking cinnamon, and red fruit.",
+    "defaultBrew": { "waterTempC": 92, "steepSeconds": 180, "icedFriendly": true }
+  },
+  {
+    "id": "sencha",
+    "name": "Sencha",
+    "category": "Green",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Fresh Grass", "Sea Breeze", "Sweet Pea", "Umami"],
+    "origin": "Shizuoka, Japan",
+    "description": "Steamed emerald leaves yielding a vibrant, brisk cup that wakes up sunny mornings.",
+    "defaultBrew": { "waterTempC": 75, "steepSeconds": 75, "icedFriendly": true }
+  },
+  {
+    "id": "gyokuro",
+    "name": "Gyokuro",
+    "category": "Green",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Rich Umami", "Sweet Spinach", "Melon", "Silky"],
+    "origin": "Uji, Japan",
+    "description": "Shade-grown jewel of Japanese green teas with brothy sweetness and calm, focused clarity.",
+    "defaultBrew": { "waterTempC": 60, "steepSeconds": 120, "icedFriendly": true }
+  },
+  {
+    "id": "genmaicha",
+    "name": "Genmaicha",
+    "category": "Green",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["Toasted Rice", "Popcorn", "Savory", "Nutty"],
+    "origin": "Japan",
+    "description": "Cozy green tea tossed with roasted brown rice for comforting warmth and nutty aroma.",
+    "defaultBrew": { "waterTempC": 80, "steepSeconds": 150, "icedFriendly": true }
+  },
+  {
+    "id": "hojicha",
+    "name": "Hojicha",
+    "category": "Green",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["Roasted Chestnut", "Caramel", "Woody", "Toasty"],
+    "origin": "Kyoto, Japan",
+    "description": "Slow-roasted green tea twigs with remarkably low caffeine and fireside caramel sweetness.",
+    "defaultBrew": { "waterTempC": 88, "steepSeconds": 90, "icedFriendly": true }
+  },
+  {
+    "id": "dragonwell-longjing",
+    "name": "Dragonwell (Longjing)",
+    "category": "Green",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Chestnut", "Butter", "Orchid", "Sweet"],
+    "origin": "Hangzhou, China",
+    "description": "Pan-fired flat jade leaves steeped to a silky, lightly sweet chestnut infusion.",
+    "defaultBrew": { "waterTempC": 80, "steepSeconds": 150, "icedFriendly": true }
+  },
+  {
+    "id": "jasmine-pearls",
+    "name": "Jasmine Pearls",
+    "category": "Green",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Night Jasmine", "Honey", "Sweet Pear", "Floral"],
+    "origin": "Fujian, China",
+    "description": "Hand-rolled green buds scented repeatedly with fresh jasmine blossoms that unfurl beautifully.",
+    "defaultBrew": { "waterTempC": 80, "steepSeconds": 150, "icedFriendly": true }
+  },
+  {
+    "id": "moroccan-mint",
+    "name": "Moroccan Mint",
+    "category": "Green",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Spearmint", "Gunpowder", "Cooling", "Sweet"],
+    "origin": "North Africa / China",
+    "description": "Refreshing gunpowder green steeped generously with garden spearmint — sublime hot or iced.",
+    "defaultBrew": { "waterTempC": 82, "steepSeconds": 180, "icedFriendly": true }
+  },
+  {
+    "id": "bi-luo-chun",
+    "name": "Bi Luo Chun",
+    "category": "Green",
+    "flavorNotes": ["Apricot", "Spring Greens", "Blossom", "Delicate"],
+    "caffeineLevel": "Moderate",
+    "origin": "Jiangsu, China",
+    "description": "Tiny downy spirals carrying delicate orchard-fruit fragrance from misty lakeside gardens.",
+    "defaultBrew": { "waterTempC": 78, "steepSeconds": 120, "icedFriendly": true }
+  },
+  {
+    "id": "kukicha",
+    "name": "Kukicha (Twig Tea)",
+    "category": "Green",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["Sweet Grass", "Hazelnut", "Creamy", "Clean"],
+    "origin": "Japan",
+    "description": "Gentle green tea crafted from stems and twigs — creamy, refreshing, and light in caffeine.",
+    "defaultBrew": { "waterTempC": 80, "steepSeconds": 120, "icedFriendly": true }
+  },
+  {
+    "id": "gunpowder-green",
+    "name": "Gunpowder Green",
+    "category": "Green",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Toasted Hay", "Mineral", "Crisp", "Brisk"],
+    "origin": "Zhejiang, China",
+    "description": "Tightly rolled pellets that unfold into a bright, brisk, lightly smoky green infusion.",
+    "defaultBrew": { "waterTempC": 82, "steepSeconds": 150, "icedFriendly": true }
+  },
+  {
+    "id": "shincha",
+    "name": "Shincha First Harvest",
+    "category": "Green",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Sweet Spring Grass", "Kiwi", "Fresh", "Umami"],
+    "origin": "Kagoshima, Japan",
+    "description": "Earliest spring harvest packed with vivid sweetness and low bitterness — spring in a cup.",
+    "defaultBrew": { "waterTempC": 72, "steepSeconds": 60, "icedFriendly": true }
+  },
+  {
+    "id": "huangshan-maofeng",
+    "name": "Huangshan Maofeng",
+    "category": "Green",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Sweet Orchid", "Crisp Apple", "Dewy", "Silky"],
+    "origin": "Anhui, China",
+    "description": "Cloud-grown mountain green tea with luminous floral clarity and a soft sweet finish.",
+    "defaultBrew": { "waterTempC": 80, "steepSeconds": 150, "icedFriendly": true }
+  },
+  {
+    "id": "tieguanyin",
+    "name": "Tieguanyin (Iron Goddess)",
+    "category": "Oolong",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Orchid", "Sweet Cream", "Peach", "Lingering"],
+    "origin": "Fujian, China",
+    "description": "Iconic rolled oolong bursting with perfume of spring orchids and silky stone-fruit sweetness.",
+    "defaultBrew": { "waterTempC": 90, "steepSeconds": 180, "icedFriendly": true }
+  },
+  {
+    "id": "milk-oolong",
+    "name": "Jin Xuan Milk Oolong",
+    "category": "Oolong",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Sweet Cream", "Butter", "Gardenia", "Velvet"],
+    "origin": "Nantou, Taiwan",
+    "description": "Naturally creamy high-mountain oolong that feels like a silky cloud on cool afternoons.",
+    "defaultBrew": { "waterTempC": 90, "steepSeconds": 180, "icedFriendly": true }
+  },
+  {
+    "id": "alishan-oolong",
+    "name": "Alishan High Mountain",
+    "category": "Oolong",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Lilac", "Honeydew", "Butter", "Fresh"],
+    "origin": "Chiayi, Taiwan",
+    "description": "Mist-kissed mountain oolong steeped to pale gold with breezy floral and melon notes.",
+    "defaultBrew": { "waterTempC": 90, "steepSeconds": 180, "icedFriendly": true }
+  },
+  {
+    "id": "da-hong-pao",
+    "name": "Da Hong Pao",
+    "category": "Oolong",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Mineral", "Roasted Almond", "Cocoa", "Stone Fruit"],
+    "origin": "Wuyi Mountains, China",
+    "description": "Deeply roasted rock oolong radiating warming mineral richness and lingering cocoa sweetness.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 150, "icedFriendly": false }
+  },
+  {
+    "id": "oriental-beauty",
+    "name": "Oriental Beauty",
+    "category": "Oolong",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Wildflower Honey", "Ripe Peach", "Muscat", "Silky"],
+    "origin": "Hsinchu, Taiwan",
+    "description": "Sun-drenched amber oolong with intoxicating natural honey and nectarine aromatics.",
+    "defaultBrew": { "waterTempC": 88, "steepSeconds": 180, "icedFriendly": true }
+  },
+  {
+    "id": "dong-ding",
+    "name": "Dong Ding (Frozen Summit)",
+    "category": "Oolong",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Toasted Hazelnut", "Caramel", "Plum", "Warm"],
+    "origin": "Lugu, Taiwan",
+    "description": "Medium-roasted oolong balancing cozy browned-butter toastiness with bright orchard fruit.",
+    "defaultBrew": { "waterTempC": 93, "steepSeconds": 180, "icedFriendly": false }
+  },
+  {
+    "id": "dancong-honey-orchid",
+    "name": "Honey Orchid Dancong",
+    "category": "Oolong",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Lychee", "Honey", "Orange Blossom", "Bright"],
+    "origin": "Guangdong, China",
+    "description": "Aromatic single-bush oolong leaping with lychee honey and toasted blossom perfume.",
+    "defaultBrew": { "waterTempC": 93, "steepSeconds": 120, "icedFriendly": true }
+  },
+  {
+    "id": "bao-zhong",
+    "name": "Pouchong (Baozhong)",
+    "category": "Oolong",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["Magnolia", "Green Melon", "Sweet Pea", "Airy"],
+    "origin": "Pinglin, Taiwan",
+    "description": "Lightly oxidized twisted oolong with feather-light perfume and crisp garden freshness.",
+    "defaultBrew": { "waterTempC": 85, "steepSeconds": 150, "icedFriendly": true }
+  },
+  {
+    "id": "osmanthus-oolong",
+    "name": "Osmanthus Oolong",
+    "category": "Oolong",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Apricot Jam", "Golden Blossom", "Cream", "Sweet"],
+    "origin": "Taiwan / Fujian",
+    "description": "Fragrant oolong layered with golden osmanthus petals for a soft apricot-honey cup.",
+    "defaultBrew": { "waterTempC": 88, "steepSeconds": 180, "icedFriendly": true }
+  },
+  {
+    "id": "roasted-tieguanyin",
+    "name": "Charcoal Roasted Oolong",
+    "category": "Oolong",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Warm Spice", "Toasted Oats", "Dark Cherry", "Smooth"],
+    "origin": "Anxi, China",
+    "description": "Comforting, hearth-toasted oolong tailored for rainy afternoons and woolen sweaters.",
+    "defaultBrew": { "waterTempC": 94, "steepSeconds": 180, "icedFriendly": false }
+  },
+  {
+    "id": "silver-needle",
+    "name": "Silver Needle (Bai Hao)",
+    "category": "White",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["Honeydew", "Hay", "Vanilla", "Silky"],
+    "origin": "Fujian, China",
+    "description": "Plush downy white buds producing a whisper-soft, luminous liquor of melon and sweet cream.",
+    "defaultBrew": { "waterTempC": 80, "steepSeconds": 240, "icedFriendly": true }
+  },
+  {
+    "id": "white-peony",
+    "name": "White Peony (Bai Mu Dan)",
+    "category": "White",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["Dried Apricot", "Chamomile", "Meadow", "Honey"],
+    "origin": "Fujian, China",
+    "description": "Fuller-bodied buds and leaves with golden honey warmth and gentle orchard aromatics.",
+    "defaultBrew": { "waterTempC": 82, "steepSeconds": 240, "icedFriendly": true }
+  },
+  {
+    "id": "moonlight-white",
+    "name": "Moonlight White (Yue Guang)",
+    "category": "White",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["Ripe Pear", "Sweet Wood", "Honeysuckle", "Plush"],
+    "origin": "Yunnan, China",
+    "description": "Moon-dried leaves with contrasting black-and-silver tones and deep, velvety pear nectar.",
+    "defaultBrew": { "waterTempC": 85, "steepSeconds": 210, "icedFriendly": true }
+  },
+  {
+    "id": "aged-shou-mei",
+    "name": "Aged Shou Mei",
+    "category": "White",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["Red Date", "Sweet Hay", "Cinnamon Bark", "Mellow"],
+    "origin": "Fuding, China",
+    "description": "Cellared white tea cake that warms the chest with honeyed date and soothing herbal sweetness.",
+    "defaultBrew": { "waterTempC": 94, "steepSeconds": 240, "icedFriendly": false }
+  },
+  {
+    "id": "peach-white-tea",
+    "name": "White Peach Blossom",
+    "category": "White",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["White Peach", "Rosewater", "Honey", "Breezy"],
+    "origin": "Blend",
+    "description": "Silky white tea kissed with juicy peach aromatics — a picnic in a glass when flash-iced.",
+    "defaultBrew": { "waterTempC": 80, "steepSeconds": 180, "icedFriendly": true }
+  },
+  {
+    "id": "darjeeling-white",
+    "name": "Darjeeling White",
+    "category": "White",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["Sweet Almond", "Elderflower", "White Grape", "Crisp"],
+    "origin": "West Bengal, India",
+    "description": "Rare high-altitude white tea offering delicate alpine florals and silky sweetness.",
+    "defaultBrew": { "waterTempC": 80, "steepSeconds": 210, "icedFriendly": true }
+  },
+  {
+    "id": "rose-white-tea",
+    "name": "Rosewater White",
+    "category": "White",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["Damask Rose", "Lychee", "Sweet Hay", "Soft"],
+    "origin": "Blend",
+    "description": "Tender white tea scattered with blush rose petals for a gentle, romantic afternoon pour.",
+    "defaultBrew": { "waterTempC": 80, "steepSeconds": 210, "icedFriendly": true }
+  },
+  {
+    "id": "jasmine-silver-needle",
+    "name": "Jasmine Silver Needle",
+    "category": "White",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["Jasmine", "Honeydew", "White Blossom", "Airy"],
+    "origin": "Fujian, China",
+    "description": "Pillow-soft silver buds perfumed with fresh night-blooming jasmine — delicate and serene.",
+    "defaultBrew": { "waterTempC": 80, "steepSeconds": 210, "icedFriendly": true }
+  },
+  {
+    "id": "shou-puerh",
+    "name": "Ripe (Shou) Pu-erh",
+    "category": "Pu-erh",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Damp Earth", "Dark Cocoa", "Sweet Wood", "Velvet"],
+    "origin": "Yunnan, China",
+    "description": "Inky, deeply comforting fermented tea reminiscent of warm forest floor and dark chocolate.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 180, "icedFriendly": false }
+  },
+  {
+    "id": "sheng-puerh-young",
+    "name": "Young Raw (Sheng) Pu-erh",
+    "category": "Pu-erh",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Apricot", "Wildflower", "Mineral", "Brisk"],
+    "origin": "Yunnan, China",
+    "description": "Vibrant, awakening raw pu-erh with juicy stone fruit, meadow aromatics, and lasting sweetness.",
+    "defaultBrew": { "waterTempC": 92, "steepSeconds": 120, "icedFriendly": false }
+  },
+  {
+    "id": "aged-sheng-puerh",
+    "name": "Aged Raw Pu-erh",
+    "category": "Pu-erh",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Camphor", "Dried Plum", "Cedar", "Smooth"],
+    "origin": "Yunnan, China",
+    "description": "Years of gentle aging soften raw pu-erh into a meditative, cooling, woody golden brew.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 150, "icedFriendly": false }
+  },
+  {
+    "id": "tangerine-puerh",
+    "name": "Xiao Qing Gan (Citrus Pu-erh)",
+    "category": "Pu-erh",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Mandarin Peel", "Cocoa", "Zesty", "Earthy"],
+    "origin": "Xinhui / Yunnan, China",
+    "description": "Ripe pu-erh tucked inside a tiny green mandarin peel for bright citrus warmth on dreary days.",
+    "defaultBrew": { "waterTempC": 98, "steepSeconds": 180, "icedFriendly": false }
+  },
+  {
+    "id": "sticky-rice-puerh",
+    "name": "Sticky Rice Pu-erh",
+    "category": "Pu-erh",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Pandan", "Toasted Rice", "Earthy", "Creamy"],
+    "origin": "Xishuangbanna, China",
+    "description": "Fragrant ripe pu-erh blended with sticky-rice herb for cozy, bakery-warm aromatics.",
+    "defaultBrew": { "waterTempC": 98, "steepSeconds": 180, "icedFriendly": false }
+  },
+  {
+    "id": "golden-bud-puerh",
+    "name": "Golden Bud Ripe Pu-erh",
+    "category": "Pu-erh",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Dates", "Caramel", "Sweet Bark", "Silky"],
+    "origin": "Menghai, China",
+    "description": "Tip-heavy fermented pu-erh prized for its syrupy smoothness and naturally sweet finish.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 180, "icedFriendly": false }
+  },
+  {
+    "id": "ceremonial-matcha",
+    "name": "Ceremonial Uji Matcha",
+    "category": "Matcha",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Sweet Umami", "Jade Cream", "Fresh Grass", "Silky"],
+    "origin": "Uji, Japan",
+    "description": "Stone-ground first-harvest powder whisked to emerald froth for serene, lasting morning focus.",
+    "defaultBrew": { "waterTempC": 75, "steepSeconds": 60, "icedFriendly": true }
+  },
+  {
+    "id": "latte-matcha",
+    "name": "Barista Grade Matcha",
+    "category": "Matcha",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Creamy Green", "Sweet Almond", "Vibrant", "Smooth"],
+    "origin": "Kagoshima, Japan",
+    "description": "Sturdy, vividly green matcha formulated to shine through warm or iced oat milk lattes.",
+    "defaultBrew": { "waterTempC": 78, "steepSeconds": 60, "icedFriendly": true }
+  },
+  {
+    "id": "roasted-hojicha-powder",
+    "name": "Hojicha Latte Powder",
+    "category": "Matcha",
+    "caffeineLevel": "Light",
+    "flavorNotes": ["Toasted Cocoa", "Hazelnut", "Caramel", "Cozy"],
+    "origin": "Kyoto, Japan",
+    "description": "Finely milled roasted green tea ready to whisk into a velvety brown-sugar evening latte.",
+    "defaultBrew": { "waterTempC": 80, "steepSeconds": 60, "icedFriendly": true }
+  },
+  {
+    "id": "vanilla-matcha",
+    "name": "Vanilla Bean Matcha",
+    "category": "Matcha",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Vanilla", "Sweet Cream", "Green Leaf", "Smooth"],
+    "origin": "Blend",
+    "description": "Softly scented matcha with real vanilla bean specks — delightful shaken over ice with milk.",
+    "defaultBrew": { "waterTempC": 75, "steepSeconds": 60, "icedFriendly": true }
+  },
+  {
+    "id": "yuzu-matcha",
+    "name": "Yuzu Matcha",
+    "category": "Matcha",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Yuzu Peel", "Bright Citrus", "Umami", "Crisp"],
+    "origin": "Japan Blend",
+    "description": "Bright Japanese citrus balances earthy stone-ground matcha for an electric warm-weather tonic.",
+    "defaultBrew": { "waterTempC": 74, "steepSeconds": 60, "icedFriendly": true }
+  },
+  {
+    "id": "genmai-matcha",
+    "name": "Matcha-Iri Genmaicha",
+    "category": "Matcha",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Toasted Rice", "Rich Green", "Brothy", "Nutty"],
+    "origin": "Shizuoka, Japan",
+    "description": "Cozy roasted-rice green tea dusted with emerald matcha for extra body and comforting richness.",
+    "defaultBrew": { "waterTempC": 78, "steepSeconds": 90, "icedFriendly": true }
+  },
+  {
+    "id": "masala-chai",
+    "name": "Classic Masala Chai",
+    "category": "Chai",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Cardamom", "Ginger", "Cinnamon", "Clove"],
+    "origin": "India",
+    "description": "Robust Assam simmered with crushed whole spices — the ultimate hug in a mug on cold days.",
+    "defaultBrew": { "waterTempC": 100, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "cardamom-chai",
+    "name": "Crushed Cardamom Chai",
+    "category": "Chai",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Green Cardamom", "Malt", "Sweet Spice", "Floral"],
+    "origin": "India",
+    "description": "Perfumed, emerald-pod forward chai that glows with sweet creaminess and fragrant spice.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 270, "icedFriendly": true }
+  },
+  {
+    "id": "dirty-ginger-chai",
+    "name": "Fiery Ginger Chai",
+    "category": "Chai",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Fresh Ginger", "Black Pepper", "Assam", "Warming"],
+    "origin": "India Blend",
+    "description": "Extra-zesty ginger and cracked peppercorn blend built to chase away damp, blustery chills.",
+    "defaultBrew": { "waterTempC": 100, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "kashmiri-pink-chai",
+    "name": "Kashmiri Noon Chai",
+    "category": "Chai",
+    "caffeineLevel": "Moderate",
+    "flavorNotes": ["Pistachio", "Cardamom", "Rose", "Silky"],
+    "origin": "Kashmir",
+    "description": "Blush-pink velvet chai brewed with green tea, cardamom, and crushed pistachios for snowy nights.",
+    "defaultBrew": { "waterTempC": 98, "steepSeconds": 360, "icedFriendly": false }
+  },
+  {
+    "id": "rooibos-chai",
+    "name": "Caffeine-Free Rooibos Chai",
+    "category": "Chai",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Vanilla", "Cinnamon", "Cardamom", "Honey"],
+    "origin": "South Africa / India Style",
+    "description": "All the cozy baking-spice comfort of stovetop chai without a trace of evening caffeine.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "rose-cardamom-chai",
+    "name": "Rose Petal Chai",
+    "category": "Chai",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Rose Petal", "Star Anise", "Cinnamon", "Creamy"],
+    "origin": "Blend",
+    "description": "Floral tea-parlor twist on classic masala chai softened with blush rose petals and anise.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 270, "icedFriendly": true }
+  },
+  {
+    "id": "turmeric-golden-chai",
+    "name": "Golden Turmeric Chai",
+    "category": "Chai",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Turmeric", "Black Pepper", "Ginger", "Honey"],
+    "origin": "Blend",
+    "description": "Luminous amber spice infusion brewed like golden milk for restorative chilly evenings.",
+    "defaultBrew": { "waterTempC": 98, "steepSeconds": 300, "icedFriendly": false }
+  },
+  {
+    "id": "chocolate-chili-chai",
+    "name": "Cocoa Peppercorn Chai",
+    "category": "Chai",
+    "caffeineLevel": "Full",
+    "flavorNotes": ["Cacao Husk", "Cinnamon", "Chili Whisper", "Malt"],
+    "origin": "Blend",
+    "description": "Rich black tea, roasted cacao shells, and warm spice — decadent beside a rainy window.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 270, "icedFriendly": false }
+  },
+  {
+    "id": "red-rooibos",
+    "name": "Pure Red Rooibos",
+    "category": "Rooibos",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Honey", "Vanilla", "Sweet Cedar", "Smooth"],
+    "origin": "Cederberg, South Africa",
+    "description": "Naturally caffeine-free ruby red bush tea brimming with gentle honeyed earthiness.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "green-rooibos",
+    "name": "Unfermented Green Rooibos",
+    "category": "Rooibos",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Meadow Grass", "Citrus", "Light Honey", "Crisp"],
+    "origin": "Cederberg, South Africa",
+    "description": "Bright, delicately grassy caffeine-free cousin to red rooibos that sparkles over ice.",
+    "defaultBrew": { "waterTempC": 88, "steepSeconds": 240, "icedFriendly": true }
+  },
+  {
+    "id": "honeybush",
+    "name": "Honeybush",
+    "category": "Rooibos",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Wildflower Honey", "Apricot", "Warm Hay", "Sweet"],
+    "origin": "South Africa",
+    "description": "Naturally sweet golden infusion scented with orchard blossoms and soft caramel comfort.",
+    "defaultBrew": { "waterTempC": 98, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "vanilla-bourbon-rooibos",
+    "name": "Vanilla Bourbon Rooibos",
+    "category": "Rooibos",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Vanilla Bean", "Caramel", "Toffee", "Velvet"],
+    "origin": "South Africa Blend",
+    "description": "Dessert-soft red rooibos swirled with creamy vanilla bean for cozy bedtime sipping.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "blood-orange-rooibos",
+    "name": "Blood Orange Rooibos",
+    "category": "Rooibos",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Blood Orange", "Hibiscus", "Honey", "Juicy"],
+    "origin": "Blend",
+    "description": "Vibrant ruby citrus cup that delights steaming hot or muddled cold with orange slices.",
+    "defaultBrew": { "waterTempC": 98, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "almond-biscotti-rooibos",
+    "name": "Toasted Almond Rooibos",
+    "category": "Rooibos",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Roasted Almond", "Marzipan", "Cinnamon", "Cozy"],
+    "origin": "Blend",
+    "description": "Warm bakery aromas in a caffeine-free cup — made for afternoon cookies and knit blankets.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 300, "icedFriendly": false }
+  },
+  {
+    "id": "earl-grey-rooibos",
+    "name": "Rooibos Earl Grey",
+    "category": "Rooibos",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Bergamot", "Honey", "Orange Blossom", "Smooth"],
+    "origin": "Blend",
+    "description": "All the charming bergamot poise of a late-night London Fog with zero caffeine.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "peach-mango-rooibos",
+    "name": "Peach Apricot Rooibos",
+    "category": "Rooibos",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Ripe Peach", "Apricot", "Sweet Honey", "Sunny"],
+    "origin": "Blend",
+    "description": "Lush orchard sweetness floating over silky red rooibos — effortless hot or cold brewed.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "chamomile",
+    "name": "Roman Chamomile",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Honeyed Apple", "Daisy", "Soft Hay", "Soothing"],
+    "origin": "Egypt / Europe",
+    "description": "Whole golden blossoms steeping into a lullaby-soft cup of warm apple and parlor honey.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "peppermint",
+    "name": "Garden Peppermint",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Crisp Menthol", "Cool Mint", "Sweet Leaf", "Bright"],
+    "origin": "Pacific Northwest",
+    "description": "Clean, revitalizing herbal mint that cools humid afternoons and settles busy evenings.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 270, "icedFriendly": true }
+  },
+  {
+    "id": "hibiscus",
+    "name": "Hibiscus Blossom",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Tart Cranberry", "Ruby Berry", "Citrus", "Zesty"],
+    "origin": "Sudan / Mexico",
+    "description": "Jewel-red floral petals bursting with bright cranberry tang — unbeatable flash-iced.",
+    "defaultBrew": { "waterTempC": 98, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "lemon-ginger",
+    "name": "Lemon Ginger",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Zesty Lemon", "Warm Ginger", "Honey", "Bright"],
+    "origin": "Blend",
+    "description": "Golden warming tonic pairing snappy ginger root with bright peel for dreary or brisk days.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "lavender-chamomile",
+    "name": "Lavender Chamomile",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["French Lavender", "Apple Blossom", "Honey", "Calming"],
+    "origin": "Blend",
+    "description": "Fragrant twilight tisane blending sweet meadow chamomile with gentle Provence lavender.",
+    "defaultBrew": { "waterTempC": 95, "steepSeconds": 300, "icedFriendly": false }
+  },
+  {
+    "id": "lemon-verbena",
+    "name": "Lemon Verbena",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Lemon Sorbet", "Sweet Herb", "Crisp", "Silky"],
+    "origin": "France / Morocco",
+    "description": "Delicate sunlit leaves bursting with pure, sweet lemon-drop perfume after dinner.",
+    "defaultBrew": { "waterTempC": 93, "steepSeconds": 240, "icedFriendly": true }
+  },
+  {
+    "id": "rosehip-hibiscus",
+    "name": "Rosehip & Hibiscus",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Tart Berry", "Rosehip", "Wild Plum", "Bright"],
+    "origin": "Blend",
+    "description": "Vitamin-bright ruby blend with jammy tartness that sings over ice or sweetened with honey.",
+    "defaultBrew": { "waterTempC": 98, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "tulsi-holy-basil",
+    "name": "Tulsi (Holy Basil)",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Clove Leaf", "Sweet Basil", "Lemon", "Grounding"],
+    "origin": "India",
+    "description": "Fragrant adaptogenic herb with comforting clove-citrus warmth that restores calm focus.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "lemongrass-mint",
+    "name": "Lemongrass & Spearmint",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Lemongrass", "Garden Mint", "Citrus", "Breezy"],
+    "origin": "Blend",
+    "description": "Bright porch-side cooler offering crisp herbal refreshment with zero afternoon jitters.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 270, "icedFriendly": true }
+  },
+  {
+    "id": "butterfly-pea",
+    "name": "Butterfly Pea Flower",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Earthy Pea", "Soft Wood", "Mild", "Botanical"],
+    "origin": "Thailand",
+    "description": "Whimsical sapphire blossoms that shift magically to violet with a squeeze of fresh lemon.",
+    "defaultBrew": { "waterTempC": 95, "steepSeconds": 240, "icedFriendly": true }
+  },
+  {
+    "id": "linden-blossom",
+    "name": "Linden Blossom (Tilleul)",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Linden Honey", "Orange Blossom", "Silky", "Gentle"],
+    "origin": "France",
+    "description": "Beloved Parisian evening tisane offering whisper-sweet floral serenity before sleep.",
+    "defaultBrew": { "waterTempC": 93, "steepSeconds": 300, "icedFriendly": false }
+  },
+  {
+    "id": "nettle-leaf",
+    "name": "Stinging Nettle",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Sweet Greens", "Spinach", "Mineral", "Clean"],
+    "origin": "Europe / North America",
+    "description": "Restorative green meadow infusion beloved for spring renewal and grounded afternoon sipping.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "fennel-anise",
+    "name": "Sweet Fennel Seed",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Sweet Licorice", "Warm Seed", "Herbal", "Smooth"],
+    "origin": "Mediterranean",
+    "description": "Comforting post-meal seed infusion with natural sweetness and gentle aromatic warmth.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 300, "icedFriendly": false }
+  },
+  {
+    "id": "cinnamon-apple-tisane",
+    "name": "Spiced Apple Cinnamon",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Baked Apple", "Cinnamon", "Clove", "Cozy"],
+    "origin": "Blend",
+    "description": "Orchard-pie nostalgia in a steaming cup, tailor-made for crisp autumn and snowy nights.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 360, "icedFriendly": true }
+  },
+  {
+    "id": "elderberry-blossom",
+    "name": "Elderflower & Berry",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Elderberry", "Floral Honey", "Tart", "Lush"],
+    "origin": "Europe Blend",
+    "description": "Jammy hedgerow berries lifted by delicate elderflower perfume — cozy hot or sparkling iced.",
+    "defaultBrew": { "waterTempC": 98, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "lemon-balm",
+    "name": "Lemon Balm (Melissa)",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Soft Lemon", "Fresh Mint", "Honey", "Calming"],
+    "origin": "Mediterranean",
+    "description": "Velvety garden herb offering gentle lemon sunshine without waking the mind late at night.",
+    "defaultBrew": { "waterTempC": 93, "steepSeconds": 270, "icedFriendly": true }
+  },
+  {
+    "id": "ginger-turmeric",
+    "name": "Ginger Turmeric",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Earthy Turmeric", "Spicy Ginger", "Orange", "Warm"],
+    "origin": "Blend",
+    "description": "Sunny marigold roots creating an invigorating, caffeine-free cup for chilly or damp weather.",
+    "defaultBrew": { "waterTempC": 99, "steepSeconds": 300, "icedFriendly": true }
+  },
+  {
+    "id": "greek-mountain-tea",
+    "name": "Greek Mountain Tea",
+    "category": "Herbal",
+    "caffeineLevel": "None",
+    "flavorNotes": ["Pine Honey", "Wild Sage", "Lemon", "Earthy"],
+    "origin": "Greece (Sideritis)",
+    "description": "Rustic flowering mountain stems cherished across sunny Mediterranean hills and cozy winters.",
+    "defaultBrew": { "waterTempC": 96, "steepSeconds": 300, "icedFriendly": true }
+  }
+]
