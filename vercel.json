@@ -1,4 +1,9 @@
 {
+  "functions": {
+    "api/recommend.ts": {
+      "includeFiles": "src/data/teas.json"
+    }
+  },
   "rewrites": [
     {
       "source": "/((?!api/).*)",

@@ -1,5 +1,5 @@
-import { buildUserPrompt, SYSTEM_PROMPT } from '../shared/prompt.ts';
-import type { RecommendRequest } from '../shared/schemas.ts';
+import { buildUserPrompt, SYSTEM_PROMPT } from '../shared/prompt.js';
+import type { RecommendRequest } from '../shared/schemas.js';
 
 const GROQ_CHAT_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const GROQ_MODEL = 'openai/gpt-oss-120b';

@@ -1,4 +1,4 @@
-import catalogData from '../data/teas.json' with { type: 'json' };
+import { readFileSync } from 'node:fs';
 import {
   type CaffeineLevel,
   type CatalogTea,
@@ -9,9 +9,54 @@ import {
   type TeaRecommendation,
   TeaRecommendationSchema,
   type TimeOfDay,
-} from './schemas.ts';
+} from './schemas.js';
 
-const CATALOG = catalogData as CatalogTea[];
+const FALLBACK_CATALOG: CatalogTea[] = [
+  {
+    id: 'earl-grey',
+    name: 'Earl Grey',
+    category: 'Black',
+    caffeineLevel: 'Full',
+    flavorNotes: ['Bergamot', 'Citrus', 'Floral'],
+    origin: 'Blend (India / Sri Lanka)',
+    description: 'Classic black tea perfumed with bright Italian bergamot oil.',
+    defaultBrew: { waterTempC: 96, steepSeconds: 240, icedFriendly: true },
+  },
+  {
+    id: 'chamomile',
+    name: 'Roman Chamomile',
+    category: 'Herbal',
+    caffeineLevel: 'None',
+    flavorNotes: ['Honeyed Apple', 'Daisy', 'Soothing'],
+    origin: 'Egypt / Europe',
+    description: 'Whole golden blossoms steeping into a soft, calming cup.',
+    defaultBrew: { waterTempC: 96, steepSeconds: 300, icedFriendly: true },
+  },
+  {
+    id: 'sencha',
+    name: 'Sencha',
+    category: 'Green',
+    caffeineLevel: 'Moderate',
+    flavorNotes: ['Fresh Grass', 'Sweet Pea', 'Umami'],
+    origin: 'Shizuoka, Japan',
+    description: 'Steamed emerald leaves yielding a vibrant, brisk cup.',
+    defaultBrew: { waterTempC: 75, steepSeconds: 75, icedFriendly: true },
+  },
+];
+
+function loadCatalog(): CatalogTea[] {
+  try {
+    const raw = readFileSync(new URL('../data/teas.json', import.meta.url), 'utf8');
+    const parsed: unknown = JSON.parse(raw);
+    return Array.isArray(parsed) && parsed.length > 0
+      ? (parsed as CatalogTea[])
+      : FALLBACK_CATALOG;
+  } catch {
+    return FALLBACK_CATALOG;
+  }
+}
+
+const CATALOG = loadCatalog();
 
 function cToF(c: number): number {
   return Math.round((c * 9) / 5 + 32);

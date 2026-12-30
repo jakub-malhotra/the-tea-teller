@@ -1,4 +1,4 @@
-import type { RecommendRequest } from './schemas.ts';
+import type { RecommendRequest } from './schemas.js';
 
 /**
  * Static system prompt — NEVER interpolate user-supplied strings here.

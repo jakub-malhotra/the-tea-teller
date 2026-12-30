@@ -1,10 +1,10 @@
 import {
   buildFallbackRecommendation,
   parseLlmRecommendation,
-} from '../shared/recommendation.ts';
-import { RecommendRequestSchema } from '../shared/schemas.ts';
-import { fetchGroqRecommendation } from './groq.ts';
-import { checkRecommendRateLimit } from './ratelimit.ts';
+} from '../shared/recommendation.js';
+import { RecommendRequestSchema } from '../shared/schemas.js';
+import { fetchGroqRecommendation } from './groq.js';
+import { checkRecommendRateLimit } from './ratelimit.js';
 
 export interface HandlerInput {
   method: string;
