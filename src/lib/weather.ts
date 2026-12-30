@@ -1,8 +1,15 @@
 import {
+  cToF,
+  formatSeasonLabel,
+  formatTimeOfDayLabel,
+} from '../shared/format.ts';
+import {
   type Season,
   type TimeOfDay,
   type WeatherContext,
 } from '../shared/schemas.ts';
+
+export { cToF, formatSeasonLabel, formatTimeOfDayLabel };
 
 export interface Coordinates {
   latitude: number;
@@ -38,9 +45,7 @@ export const OTTAWA_FALLBACK: Readonly<{
   locationName: 'Ottawa, ON',
 };
 
-export function cToF(celsius: number): number {
-  return Math.round((celsius * 9) / 5 + 32);
-}
+const WEATHER_TIMEOUT_MS = 10_000;
 
 /**
  * Meteorological season based on month and hemisphere (latitude).
@@ -83,25 +88,6 @@ export function getTimeOfDay(hour: number): TimeOfDay {
   return 'late_night';
 }
 
-export function formatTimeOfDayLabel(timeOfDay: TimeOfDay): string {
-  switch (timeOfDay) {
-    case 'morning':
-      return 'Morning';
-    case 'midday':
-      return 'Midday';
-    case 'afternoon':
-      return 'Afternoon';
-    case 'evening':
-      return 'Evening';
-    case 'late_night':
-      return 'Late Night';
-  }
-}
-
-export function formatSeasonLabel(season: Season): string {
-  return season.charAt(0).toUpperCase() + season.slice(1);
-}
-
 export function describeWeatherCode(code: number): {
   description: string;
   mood: LiveWeatherData['weatherMood'];
@@ -109,9 +95,9 @@ export function describeWeatherCode(code: number): {
   if (code === 0) return { description: 'Clear skies', mood: 'sun' };
   if (code === 1) return { description: 'Mainly clear', mood: 'sun' };
   if (code === 2) return { description: 'Partly cloudy', mood: 'cloud' };
-  if (code === 3) return { description: 'Soft overcast', mood: 'cloud' };
-  if (code === 45 || code === 48) return { description: 'Misty fog', mood: 'fog' };
-  if (code >= 51 && code <= 57) return { description: 'Gentle drizzle', mood: 'rain' };
+  if (code === 3) return { description: 'Overcast', mood: 'cloud' };
+  if (code === 45 || code === 48) return { description: 'Foggy', mood: 'fog' };
+  if (code >= 51 && code <= 57) return { description: 'Light drizzle', mood: 'rain' };
   if (code >= 61 && code <= 67) return { description: 'Steady rain', mood: 'rain' };
   if (code >= 71 && code <= 77) return { description: 'Snow flurries', mood: 'snow' };
   if (code >= 80 && code <= 82) return { description: 'Passing showers', mood: 'rain' };
@@ -172,12 +158,26 @@ export function detectUserCoordinates(
 
 interface OpenMeteoForecastResponse {
   current?: {
+    time?: string;
     temperature_2m?: number;
     apparent_temperature?: number;
     relative_humidity_2m?: number;
     is_day?: number;
     weather_code?: number;
   };
+}
+
+function parseLocalHour(currentTime: string | undefined, fallbackDate: Date): number {
+  if (typeof currentTime === 'string') {
+    const match = currentTime.match(/T(\d{2}):/);
+    if (match) {
+      const hour = Number(match[1]);
+      if (Number.isInteger(hour) && hour >= 0 && hour <= 23) {
+        return hour;
+      }
+    }
+  }
+  return fallbackDate.getHours();
 }
 
 export async function fetchLiveWeather(
@@ -194,12 +194,22 @@ export async function fetchLiveWeather(
   );
   url.searchParams.set('timezone', 'auto');
 
-  const response = await fetchImpl(url.toString());
-  if (!response.ok) {
-    throw new Error(`Open-Meteo weather request failed (${response.status})`);
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), WEATHER_TIMEOUT_MS);
+
+  let data: OpenMeteoForecastResponse;
+  try {
+    const response = await fetchImpl(url.toString(), {
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      throw new Error(`Open-Meteo weather request failed (${response.status})`);
+    }
+    data = (await response.json()) as OpenMeteoForecastResponse;
+  } finally {
+    clearTimeout(timeout);
   }
 
-  const data = (await response.json()) as OpenMeteoForecastResponse;
   const current = data.current;
   if (!current || typeof current.temperature_2m !== 'number') {
     throw new Error('Open-Meteo returned incomplete weather data');
@@ -208,10 +218,11 @@ export async function fetchLiveWeather(
   const weatherCode =
     typeof current.weather_code === 'number' ? current.weather_code : 2;
   const { description, mood } = describeWeatherCode(weatherCode);
+  const localHour = parseLocalHour(current.time, now);
 
   const context: WeatherContext = {
     season: getSeason(now, coordinates.latitude),
-    timeOfDay: getTimeOfDay(now.getHours()),
+    timeOfDay: getTimeOfDay(localHour),
     temperatureC: Math.round(current.temperature_2m * 10) / 10,
     feelsLikeC:
       typeof current.apparent_temperature === 'number'
@@ -260,12 +271,21 @@ export async function searchCities(
   url.searchParams.set('language', 'en');
   url.searchParams.set('format', 'json');
 
-  const response = await fetchImpl(url.toString());
-  if (!response.ok) {
-    throw new Error(`City search failed (${response.status})`);
-  }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), WEATHER_TIMEOUT_MS);
 
-  const data = (await response.json()) as OpenMeteoGeocodingResponse;
+  let data: OpenMeteoGeocodingResponse;
+  try {
+    const response = await fetchImpl(url.toString(), {
+      signal: controller.signal,
+    });
+    if (!response.ok) {
+      throw new Error(`City search failed (${response.status})`);
+    }
+    data = (await response.json()) as OpenMeteoGeocodingResponse;
+  } finally {
+    clearTimeout(timeout);
+  }
   return (data.results ?? []).map((item) => {
     const parts = [item.name];
     if (item.admin1) parts.push(item.admin1);

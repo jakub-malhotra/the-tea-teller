@@ -1,14 +1,18 @@
 import { readFileSync } from 'node:fs';
 import {
+  cToF,
+  formatSeasonLabel,
+  formatSteepDuration,
+  formatTimeOfDayLabel,
+} from './format.js';
+import {
   type CaffeineLevel,
   type CatalogTea,
   type RecommendRequest,
-  type Season,
   type ServingTemperature,
   type TeaCategory,
   type TeaRecommendation,
   TeaRecommendationSchema,
-  type TimeOfDay,
 } from './schemas.js';
 
 const FALLBACK_CATALOG: CatalogTea[] = [
@@ -58,31 +62,8 @@ function loadCatalog(): CatalogTea[] {
 
 const CATALOG = loadCatalog();
 
-function cToF(c: number): number {
-  return Math.round((c * 9) / 5 + 32);
-}
-
 function normalize(value: string): string {
   return value.trim().toLowerCase();
-}
-
-function formatSeason(season: Season): string {
-  return season.charAt(0).toUpperCase() + season.slice(1);
-}
-
-function formatTimeOfDay(timeOfDay: TimeOfDay): string {
-  switch (timeOfDay) {
-    case 'morning':
-      return 'morning';
-    case 'midday':
-      return 'midday';
-    case 'afternoon':
-      return 'afternoon';
-    case 'evening':
-      return 'evening';
-    case 'late_night':
-      return 'late night';
-  }
 }
 
 function inferMetadataFromName(name: string): {
@@ -260,7 +241,7 @@ function buildServingPlan(
     return {
       servingMethod: 'Flash-Iced over Citrus',
       prepSteps: [
-        `Brew a double-strength concentrate at ${waterTempC}°C for ${Math.round(steepSeconds / 60)} min.`,
+        `Brew a double-strength concentrate at ${waterTempC}°C for ${formatSteepDuration(steepSeconds, 'prose')}.`,
         'Fill a tall glass to the brim with fresh ice cubes and a twist of citrus.',
         'Pour the hot tea straight over the ice to lock in bright aromatics.',
         'Stir gently, taste, and add a whisper of honey if desired.',
@@ -277,7 +258,7 @@ function buildServingPlan(
       prepSteps: [
         'Combine half water and half milk in a small saucepan with the tea.',
         'Bring just to a gentle simmer — watch closely so it never boils over.',
-        'Steep softly for about 5 minutes so the spices bloom into velvet.',
+        'Simmer gently for 5 minutes so the spices infuse.',
         'Strain into a warmed mug and finish with a warm pinch of cinnamon.',
       ],
       addIns: ['Oat or whole milk', 'Brown sugar', 'Fresh grated ginger'],
@@ -302,29 +283,29 @@ function buildServingPlan(
 
   if (category === 'Black') {
     return {
-      servingMethod: 'Cozy Parlor Steep & Cream',
+      servingMethod: 'Hot with Milk',
       prepSteps: [
-        'Rinse your favorite mug with hot water to keep every sip toasty.',
-        `Steep the tea in ${waterTempC}°C water for ${Math.round(steepSeconds / 60)} min, covered.`,
-        'Remove the leaves gently so the cup stays smooth and never turns bitter.',
+        'Warm your mug with a quick splash of hot water.',
+        `Steep the tea in ${waterTempC}°C water for ${formatSteepDuration(steepSeconds, 'prose')}, covered.`,
+        'Remove the leaves so the cup stays smooth and never turns bitter.',
         'Finish with a splash of warm milk or a twist of lemon to taste.',
       ],
       addIns: ['Warm oat milk', 'Raw honey', 'Vanilla drop'],
       pairings: ['Clotted cream scone', 'Cinnamon toast', 'Shortbread biscuit'],
-      brewNote: 'Steeping covered preserves every bright top note in the cup.',
+      brewNote: 'Steeping covered preserves the brighter aromatics.',
     };
   }
 
   return {
-    servingMethod: 'Classic Hot Cozy Mug',
+    servingMethod: 'Hot Mug',
     prepSteps: [
-      'Pre-warm your favorite teacup with a quick swirl of hot water.',
-      `Steep gently at ${waterTempC}°C for ${steepSeconds >= 90 ? `${Math.round(steepSeconds / 60)} min` : `${steepSeconds} sec`}.`,
-      'Strain cleanly and pause a moment to breathe in the rising steam.',
+      'Warm your mug with a quick splash of hot water.',
+      `Steep at ${waterTempC}°C for ${formatSteepDuration(steepSeconds, 'prose')}.`,
+      'Strain and serve.',
     ],
     addIns: ['Wildflower honey', 'Lemon peel', 'Fresh ginger slice'],
     pairings: ['Buttery shortbread', 'Sliced pear', 'Oatmeal cookie'],
-    brewNote: 'Take the first sip plain so you catch every delicate note.',
+    brewNote: 'Try the first sip plain before adding honey or lemon.',
   };
 }
 
@@ -366,17 +347,17 @@ export function buildFallbackRecommendation(req: RecommendRequest): TeaRecommend
   }
 
   const plan = buildServingPlan(category, servingTemperature, waterTempC, steepSeconds);
-  const seasonLabel = formatSeason(req.context.season);
-  const todLabel = formatTimeOfDay(req.context.timeOfDay);
+  const seasonLabel = formatSeasonLabel(req.context.season).toLowerCase();
+  const todLabel = formatTimeOfDayLabel(req.context.timeOfDay).toLowerCase();
   const tempDisplay = `${Math.round(req.context.temperatureC)}°C`;
   const weatherPhrase = req.context.weatherDescription.toLowerCase();
 
   const tempMood =
     servingTemperature === 'Iced'
-      ? `a crisp, refreshing ${plan.servingMethod.toLowerCase()} keeps things bright`
-      : `a comforting ${plan.servingMethod.toLowerCase()} feels wonderfully cozy`;
+      ? `a crisp ${plan.servingMethod.toLowerCase()} keeps it refreshing`
+      : `a warm ${plan.servingMethod.toLowerCase()} suits the weather`;
 
-  const whyItFits = `On this ${seasonLabel.toLowerCase()} ${todLabel} with ${weatherPhrase} skies and ${tempDisplay} outside, ${teaName} hits the exact right note — ${tempMood} without straying from your preferences.`;
+  const whyItFits = `For a ${seasonLabel} ${todLabel} with ${weatherPhrase} and ${tempDisplay} outside, ${teaName} is a good fit — ${tempMood}.`;
 
   return TeaRecommendationSchema.parse({
     teaName,

@@ -1,15 +1,22 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { AlertCircle, Coffee, Sparkles } from 'lucide-react';
+import { AlertCircle, Loader2 } from 'lucide-react';
 import { BottomNav, type AppTab } from './components/BottomNav.tsx';
 import { BrowseTeas } from './components/BrowseTeas.tsx';
 import { ContextBanner } from './components/ContextBanner.tsx';
 import { Header } from './components/Header.tsx';
-import { OrnamentalDivider } from './components/OrnamentalDivider.tsx';
 import { PreferenceControls } from './components/PreferenceControls.tsx';
 import { RecommendationCard } from './components/RecommendationCard.tsx';
 import { TeaShelf } from './components/TeaShelf.tsx';
+import catalogData from './data/teas.json';
 import { requestRecommendation } from './lib/api.ts';
+import {
+  loadManualCoords,
+  loadTempUnit,
+  saveManualCoords,
+  saveTempUnit,
+  type TempUnit,
+} from './lib/preferences.ts';
 import {
   addShelfTea,
   getShelfNames,
@@ -37,24 +44,40 @@ import type {
 } from './shared/schemas.ts';
 
 const MAX_EXCLUDES = 10;
+const CATALOG = catalogData as CatalogTea[];
+const CATALOG_BY_NAME = new Map(
+  CATALOG.map((tea) => [tea.name.trim().toLowerCase(), tea]),
+);
 
 export function App() {
   const [activeTab, setActiveTab] = useState<AppTab>('recommend');
-  const [tempUnit, setTempUnit] = useState<'C' | 'F'>('C');
+  const [tempUnit, setTempUnit] = useState<TempUnit>(() => loadTempUnit());
   const [tempPref, setTempPref] = useState<TempPref>('auto');
   const [caffeinePref, setCaffeinePref] = useState<CaffeinePref>('auto');
   const [mode, setMode] = useState<SourceMode>('explore');
 
   const [shelf, setShelf] = useState<ShelfTea[]>(() => loadShelf());
+  const shelfRef = useRef<ShelfTea[]>(shelf);
   const [shelfError, setShelfError] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
   const [excludeTeas, setExcludeTeas] = useState<string[]>([]);
-  const [manualCoords, setManualCoords] = useState<Coordinates | null>(null);
+  const [manualCoords, setManualCoords] = useState<Coordinates | null>(() =>
+    loadManualCoords(),
+  );
 
   useEffect(() => {
+    shelfRef.current = shelf;
     saveShelf(shelf);
   }, [shelf]);
+
+  useEffect(() => {
+    saveTempUnit(tempUnit);
+  }, [tempUnit]);
+
+  useEffect(() => {
+    saveManualCoords(manualCoords);
+  }, [manualCoords]);
 
   useEffect(() => {
     if (!toast) return;
@@ -62,7 +85,6 @@ export function App() {
     return () => window.clearTimeout(id);
   }, [toast]);
 
-  // Clear session exclusions whenever preferences/mode change so picks stay fresh
   function handleChangeTemp(next: TempPref) {
     setTempPref(next);
     setExcludeTeas([]);
@@ -78,7 +100,6 @@ export function App() {
     setExcludeTeas([]);
   }
 
-  // Live weather via Open-Meteo with Ottawa fallback + manual city override
   const weatherQuery = useQuery({
     queryKey: [
       'weather',
@@ -114,7 +135,7 @@ export function App() {
         tempPref,
         caffeinePref,
         context: activeWeatherContext,
-        shelf: getShelfNames(shelf),
+        shelf: getShelfNames(shelfRef.current),
         excludeTeas: excludes.slice(-MAX_EXCLUDES),
       });
     },
@@ -134,18 +155,23 @@ export function App() {
     setToast(message);
   }
 
+  function commitShelf(next: ShelfTea[]) {
+    shelfRef.current = next;
+    setShelf(next);
+  }
+
   function handlePour(overrideMode?: SourceMode) {
     const effectiveMode = overrideMode ?? mode;
-    if (effectiveMode === 'shelf' && shelf.length === 0) {
+    if (effectiveMode === 'shelf' && shelfRef.current.length === 0) {
       setActiveTab('browse');
-      showToast('Add a tea to your shelf first!');
+      showToast('Add a tea to your shelf first.');
       return;
     }
     recommendMutation.mutate({ excludes: [], overrideMode: effectiveMode });
   }
 
   function handlePickAnother() {
-    if (mode === 'shelf' && shelf.length === 0) {
+    if (mode === 'shelf' && shelfRef.current.length === 0) {
       setActiveTab('browse');
       return;
     }
@@ -161,12 +187,13 @@ export function App() {
 
   function handleToggleCatalogTea(tea: CatalogTea) {
     setShelfError(null);
-    if (hasTeaOnShelf(shelf, tea.name)) {
-      setShelf((prev) => removeShelfTea(prev, tea.name));
-      showToast(`Removed ${tea.name} from My Shelf`);
+    const current = shelfRef.current;
+    if (hasTeaOnShelf(current, tea.name)) {
+      commitShelf(removeShelfTea(current, tea.name));
+      showToast(`Removed ${tea.name}`);
       return;
     }
-    const res = addShelfTea(shelf, {
+    const res = addShelfTea(current, {
       id: tea.id,
       name: tea.name,
       category: tea.category,
@@ -176,19 +203,19 @@ export function App() {
       setShelfError(res.error ?? 'Could not add tea.');
       return;
     }
-    setShelf(res.shelf);
-    showToast(`Added ${tea.name} to My Shelf`);
+    commitShelf(res.shelf);
+    showToast(`Added ${tea.name} to shelf`);
   }
 
   function handleAddCustomTea(name: string): boolean {
     setShelfError(null);
-    const res = addShelfTea(shelf, { name, isCustom: true });
+    const res = addShelfTea(shelfRef.current, { name, isCustom: true });
     if (!res.added) {
       setShelfError(res.error ?? 'Could not add tea.');
       return false;
     }
-    setShelf(res.shelf);
-    showToast(`Added ${res.shelf[0]!.name} to My Shelf`);
+    commitShelf(res.shelf);
+    showToast(`Added ${res.shelf[0]!.name} to shelf`);
     return true;
   }
 
@@ -196,22 +223,24 @@ export function App() {
     const rec = recommendMutation.data?.recommendation;
     if (!rec) return;
     setShelfError(null);
-    const res = addShelfTea(shelf, {
-      name: rec.teaName,
-      category: rec.category,
-      isCustom: false,
+    const catalogMatch = CATALOG_BY_NAME.get(rec.teaName.trim().toLowerCase());
+    const res = addShelfTea(shelfRef.current, {
+      id: catalogMatch?.id,
+      name: catalogMatch?.name ?? rec.teaName,
+      category: catalogMatch?.category ?? rec.category,
+      isCustom: !catalogMatch,
     });
     if (!res.added) {
       showToast(res.error ?? 'Already on your shelf');
       return;
     }
-    setShelf(res.shelf);
-    showToast(`Saved ${rec.teaName} to My Shelf`);
+    commitShelf(res.shelf);
+    showToast(`Saved ${res.shelf[0]!.name} to shelf`);
   }
 
   function handleRemoveShelfTea(id: string) {
     setShelfError(null);
-    setShelf((prev) => removeShelfTea(prev, id));
+    commitShelf(removeShelfTea(shelfRef.current, id));
   }
 
   const currentRec = recommendMutation.data?.recommendation;
@@ -220,16 +249,15 @@ export function App() {
     : false;
 
   return (
-    <div className="min-h-[100dvh] w-full flex justify-center">
+    <div className="flex min-h-[100dvh] w-full justify-center">
       <div className="parlor-frame flex min-h-[100dvh] w-full max-w-[430px] flex-col">
         <Header />
 
-        {/* Subtle toast banner */}
         {toast && (
           <div
             role="status"
             aria-live="polite"
-            className="animate-card-in pointer-events-none fixed top-4 left-1/2 z-50 -translate-x-1/2 rounded-full border border-border-warm bg-espresso px-4 py-2 text-xs font-semibold text-parlor shadow-lg"
+            className="animate-card-in pointer-events-none fixed top-[calc(1rem+env(safe-area-inset-top))] left-1/2 z-50 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-full border border-border-warm bg-espresso px-4 py-2 text-center text-xs font-semibold text-parlor shadow-lg"
           >
             {toast}
           </div>
@@ -244,12 +272,17 @@ export function App() {
                 isFetching={weatherQuery.isFetching}
                 isError={weatherQuery.isError}
                 tempUnit={tempUnit}
+                hasManualCity={manualCoords !== null}
                 onToggleUnit={() =>
                   setTempUnit((prev) => (prev === 'C' ? 'F' : 'C'))
                 }
                 onRefresh={() => void weatherQuery.refetch()}
                 onSelectCity={(coords) => {
                   setManualCoords(coords);
+                  setExcludeTeas([]);
+                }}
+                onResetCity={() => {
+                  setManualCoords(null);
                   setExcludeTeas([]);
                 }}
               />
@@ -268,7 +301,6 @@ export function App() {
                 }}
               />
 
-              {/* Primary thumb-friendly CTA */}
               <button
                 type="button"
                 onClick={() => handlePour()}
@@ -276,20 +308,15 @@ export function App() {
                   recommendMutation.isPending ||
                   (mode === 'shelf' && shelf.length === 0)
                 }
-                className="flex min-h-[54px] w-full items-center justify-center gap-2 rounded-2xl bg-terracotta px-5 font-display text-base font-semibold text-parlor shadow-[var(--shadow-cta)] transition hover:bg-terracotta-dark active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55"
+                className="flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl bg-terracotta px-5 font-display text-base font-semibold text-parlor shadow-[var(--shadow-cta)] transition hover:bg-terracotta-dark active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55"
               >
                 {recommendMutation.isPending ? (
                   <>
-                    <Coffee className="h-5 w-5 animate-float-kettle" />
-                    <span>Reading the tea leaves...</span>
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                    <span>Finding your tea...</span>
                   </>
                 ) : (
-                  <>
-                    <Sparkles className="h-5 w-5" />
-                    <span>
-                      {currentRec ? 'Pour a Fresh Match' : 'Tell Me My Tea'}
-                    </span>
-                  </>
+                  <span>{currentRec ? 'Try another' : 'Recommend a tea'}</span>
                 )}
               </button>
 
@@ -303,31 +330,24 @@ export function App() {
                 </div>
               )}
 
-              {currentRec && !recommendMutation.isPending && (
-                <>
-                  <OrnamentalDivider label="Today's Parlor Pour" />
-                  <RecommendationCard
-                    recommendation={currentRec}
-                    fallbackUsed={recommendMutation.data?.fallbackUsed ?? false}
-                    mode={mode}
-                    isOnShelf={currentRecOnShelf}
-                    isPickingAnother={recommendMutation.isPending}
-                    onPickAnother={handlePickAnother}
-                    onAddToShelf={handleAddRecommendedToShelf}
-                  />
-                </>
+              {currentRec && (
+                <RecommendationCard
+                  key={`${currentRec.teaName}-${currentRec.servingMethod}`}
+                  recommendation={currentRec}
+                  fallbackUsed={recommendMutation.data?.fallbackUsed ?? false}
+                  mode={mode}
+                  tempUnit={tempUnit}
+                  isOnShelf={currentRecOnShelf}
+                  isPickingAnother={recommendMutation.isPending}
+                  onPickAnother={handlePickAnother}
+                  onAddToShelf={handleAddRecommendedToShelf}
+                />
               )}
 
               {!currentRec && !recommendMutation.isPending && (
-                <div className="parlor-paper-inset rounded-3xl px-5 py-6 text-center">
-                  <p className="font-display text-base font-semibold text-espresso">
-                    Settle in &amp; let the kettle sing
-                  </p>
-                  <p className="mx-auto mt-1.5 max-w-[280px] text-xs leading-relaxed text-cocoa">
-                    Tap above and I&apos;ll pair your current weather, season,
-                    and hour with the exact right tea and serving ritual.
-                  </p>
-                </div>
+                <p className="px-4 pt-1 text-center text-xs text-cocoa">
+                  Matched to your local weather, season, and time of day.
+                </p>
               )}
             </div>
           )}
@@ -354,6 +374,7 @@ export function App() {
           {activeTab === 'browse' && (
             <BrowseTeas
               shelf={shelf}
+              tempUnit={tempUnit}
               onToggleShelfTea={handleToggleCatalogTea}
               shelfError={shelfError}
             />

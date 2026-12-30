@@ -48,8 +48,7 @@ export async function handleRecommendRequest(
       status: 429,
       headers: { ...JSON_HEADERS, 'Retry-After': retryAfter },
       body: {
-        error:
-          "The kettle needs a breather! You've poured 10 recommendations this hour — sip slowly and try again soon.",
+        error: 'Rate limit reached (10 recommendations per hour). Try again later.',
       },
     };
   }
@@ -79,7 +78,7 @@ export async function handleRecommendRequest(
     };
   } catch (error) {
     console.warn(
-      '[recommend] Falling back to parlor house pick:',
+      '[recommend] Falling back to built-in catalog pick:',
       error instanceof Error ? error.message : 'Unknown error',
     );
     return {

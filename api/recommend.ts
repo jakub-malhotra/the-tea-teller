@@ -15,14 +15,23 @@ export default async function handler(
     }
   }
 
-  const result = await handleRecommendRequest({
-    method: req.method ?? 'GET',
-    headers: req.headers,
-    body,
-  });
+  try {
+    const result = await handleRecommendRequest({
+      method: req.method ?? 'GET',
+      headers: req.headers,
+      body,
+    });
 
-  for (const [key, value] of Object.entries(result.headers)) {
-    res.setHeader(key, value);
+    for (const [key, value] of Object.entries(result.headers)) {
+      res.setHeader(key, value);
+    }
+    res.status(result.status).json(result.body);
+  } catch (error) {
+    console.error('[api/recommend] Unexpected error:', error);
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'no-store');
+    res
+      .status(500)
+      .json({ error: 'Something went wrong on the server. Please try again.' });
   }
-  res.status(result.status).json(result.body);
 }

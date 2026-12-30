@@ -26,7 +26,7 @@
     "caffeineLevel": "Full",
     "flavorNotes": ["Rich Malt", "Caramel", "Fig", "Bold"],
     "origin": "Assam, India",
-    "description": "Deep amber liquor with velvety malty sweetness that anchors crisp mornings effortlessly.",
+    "description": "Deep amber liquor with velvety malty sweetness that anchors crisp mornings.",
     "defaultBrew": { "waterTempC": 98, "steepSeconds": 240, "icedFriendly": true }
   },
   {
@@ -96,7 +96,7 @@
     "caffeineLevel": "Full",
     "flavorNotes": ["Dark Malt", "Toffee", "Robust", "Brisk"],
     "origin": "Assam Blend",
-    "description": "Hearty, brisk, and unapologetically bold — shines with whole milk or oat milk on chilly mornings.",
+    "description": "Hearty, brisk, and bold — shines with whole milk or oat milk on chilly mornings.",
     "defaultBrew": { "waterTempC": 99, "steepSeconds": 240, "icedFriendly": false }
   },
   {
@@ -616,7 +616,7 @@
     "caffeineLevel": "Full",
     "flavorNotes": ["Rose Petal", "Star Anise", "Cinnamon", "Creamy"],
     "origin": "Blend",
-    "description": "Floral tea-parlor twist on classic masala chai softened with blush rose petals and anise.",
+    "description": "Classic masala chai softened with blush rose petals and star anise.",
     "defaultBrew": { "waterTempC": 99, "steepSeconds": 270, "icedFriendly": true }
   },
   {
@@ -726,7 +726,7 @@
     "caffeineLevel": "None",
     "flavorNotes": ["Honeyed Apple", "Daisy", "Soft Hay", "Soothing"],
     "origin": "Egypt / Europe",
-    "description": "Whole golden blossoms steeping into a lullaby-soft cup of warm apple and parlor honey.",
+    "description": "Whole golden blossoms steeping into a gentle, calming cup with notes of warm apple and honey.",
     "defaultBrew": { "waterTempC": 96, "steepSeconds": 300, "icedFriendly": true }
   },
   {
@@ -816,7 +816,7 @@
     "caffeineLevel": "None",
     "flavorNotes": ["Earthy Pea", "Soft Wood", "Mild", "Botanical"],
     "origin": "Thailand",
-    "description": "Whimsical sapphire blossoms that shift magically to violet with a squeeze of fresh lemon.",
+    "description": "Deep blue blossoms that turn violet with a squeeze of fresh lemon.",
     "defaultBrew": { "waterTempC": 95, "steepSeconds": 240, "icedFriendly": true }
   },
   {
@@ -826,7 +826,7 @@
     "caffeineLevel": "None",
     "flavorNotes": ["Linden Honey", "Orange Blossom", "Silky", "Gentle"],
     "origin": "France",
-    "description": "Beloved Parisian evening tisane offering whisper-sweet floral serenity before sleep.",
+    "description": "Classic French evening tisane with light, honeyed floral notes before sleep.",
     "defaultBrew": { "waterTempC": 93, "steepSeconds": 300, "icedFriendly": false }
   },
   {

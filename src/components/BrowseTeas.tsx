@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Check, Plus, Search, X } from 'lucide-react';
 import catalogData from '../data/teas.json';
 import { hasTeaOnShelf, MAX_SHELF_SIZE, type ShelfTea } from '../lib/shelf.ts';
+import { cToF, formatSteepDuration } from '../shared/format.ts';
 import {
   type CaffeineLevel,
   type CatalogTea,
@@ -13,13 +14,14 @@ const CATALOG = catalogData as CatalogTea[];
 
 interface BrowseTeasProps {
   shelf: ShelfTea[];
+  tempUnit: 'C' | 'F';
   onToggleShelfTea: (tea: CatalogTea) => void;
   shelfError: string | null;
 }
 
 const CAFFEINE_FILTERS: Array<{ value: 'All' | CaffeineLevel; label: string }> = [
-  { value: 'All', label: 'All Caffeine' },
-  { value: 'None', label: 'Herbal / None' },
+  { value: 'All', label: 'All caffeine' },
+  { value: 'None', label: 'Caffeine-free' },
   { value: 'Light', label: 'Light' },
   { value: 'Moderate', label: 'Moderate' },
   { value: 'Full', label: 'Full' },
@@ -27,6 +29,7 @@ const CAFFEINE_FILTERS: Array<{ value: 'All' | CaffeineLevel; label: string }> =
 
 export function BrowseTeas({
   shelf,
+  tempUnit,
   onToggleShelfTea,
   shelfError,
 }: BrowseTeasProps) {
@@ -53,42 +56,35 @@ export function BrowseTeas({
   return (
     <div className="space-y-3.5 pb-4">
       <div className="parlor-card rounded-3xl p-4">
-        <div className="flex items-baseline justify-between gap-2">
-          <div>
-            <h2 className="font-display text-xl font-semibold text-espresso">
-              Browse the Tea Pantry
-            </h2>
-            <p className="text-xs text-cocoa">
-              {CATALOG.length} curated teas · tap + to stock your shelf ({shelf.length}/
-              {MAX_SHELF_SIZE})
-            </p>
-          </div>
-        </div>
+        <h2 className="font-display text-xl font-semibold text-espresso">
+          Browse Teas
+        </h2>
+        <p className="text-xs text-cocoa">
+          {CATALOG.length} teas · {shelf.length}/{MAX_SHELF_SIZE} on shelf
+        </p>
 
-        {/* Instant search */}
         <div className="relative mt-3">
           <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-cocoa/60" />
           <input
             type="search"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search name, flavor note, or origin..."
+            placeholder="Search name, flavor, or origin..."
             aria-label="Search teas"
-            className="w-full rounded-2xl border-[1.5px] border-border-warm bg-cream py-2.5 pr-9 pl-9 text-sm text-espresso placeholder:text-cocoa/55 focus:border-terracotta focus:outline-none"
+            className="min-h-[44px] w-full rounded-2xl border border-border-warm bg-cream py-2 pr-11 pl-9 text-base text-espresso placeholder:text-cocoa/55 focus:border-terracotta focus:outline-none"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch('')}
               aria-label="Clear search"
-              className="absolute top-1/2 right-2.5 -translate-y-1/2 rounded-full p-1 text-cocoa hover:bg-blush"
+              className="absolute top-1/2 right-0.5 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-cocoa hover:bg-blush"
             >
-              <X className="h-3.5 w-3.5" />
+              <X className="h-4 w-4" />
             </button>
           )}
         </div>
 
-        {/* Category chips */}
         <div className="scrollbar-none mt-3 flex gap-1.5 overflow-x-auto pb-1">
           {(['All', ...TEA_CATEGORIES] as const).map((cat) => {
             const active = category === cat;
@@ -97,10 +93,10 @@ export function BrowseTeas({
                 key={cat}
                 type="button"
                 onClick={() => setCategory(cat)}
-                className={`shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold transition active:scale-95 ${
+                className={`min-h-[38px] shrink-0 rounded-full px-3.5 text-xs font-semibold transition active:scale-95 ${
                   active
-                    ? 'border-espresso bg-espresso text-parlor shadow-xs'
-                    : 'border-border-warm bg-blush-soft text-espresso/80 hover:bg-blush'
+                    ? 'bg-espresso text-parlor shadow-xs'
+                    : 'bg-blush-soft text-espresso/80 hover:bg-blush'
                 }`}
               >
                 {cat}
@@ -109,7 +105,6 @@ export function BrowseTeas({
           })}
         </div>
 
-        {/* Caffeine chips */}
         <div className="scrollbar-none mt-2 flex gap-1.5 overflow-x-auto pb-0.5">
           {CAFFEINE_FILTERS.map((item) => {
             const active = caffeine === item.value;
@@ -118,10 +113,10 @@ export function BrowseTeas({
                 key={item.value}
                 type="button"
                 onClick={() => setCaffeine(item.value)}
-                className={`shrink-0 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition active:scale-95 ${
+                className={`min-h-[36px] shrink-0 rounded-full px-3 text-[11px] font-semibold transition active:scale-95 ${
                   active
-                    ? 'border-sage bg-sage text-parlor'
-                    : 'border-border-soft bg-cream text-cocoa hover:bg-sage-soft'
+                    ? 'bg-sage text-parlor'
+                    : 'bg-cream text-cocoa hover:bg-sage-soft'
                 }`}
               >
                 {item.label}
@@ -137,10 +132,9 @@ export function BrowseTeas({
         )}
       </div>
 
-      {/* Results list */}
-      <div className="flex items-center justify-between px-1">
+      <div className="flex min-h-[32px] items-center justify-between px-1">
         <span className="text-xs font-semibold text-cocoa">
-          Showing {filtered.length} {filtered.length === 1 ? 'tea' : 'teas'}
+          {filtered.length} {filtered.length === 1 ? 'tea' : 'teas'}
         </span>
         {(category !== 'All' || caffeine !== 'All' || search) && (
           <button
@@ -150,7 +144,7 @@ export function BrowseTeas({
               setCategory('All');
               setCaffeine('All');
             }}
-            className="text-xs font-semibold text-terracotta hover:underline"
+            className="min-h-[44px] px-2 text-xs font-semibold text-terracotta hover:underline"
           >
             Reset filters
           </button>
@@ -160,46 +154,43 @@ export function BrowseTeas({
       {filtered.length === 0 ? (
         <div className="parlor-card rounded-3xl p-6 text-center">
           <p className="font-display text-base font-semibold text-espresso">
-            No teas matched your search
+            No matching teas
           </p>
           <p className="mt-1 text-xs text-cocoa">
-            Try a different flavor note, or add your own custom blend on the My
-            Shelf tab.
+            Try another search, or add your own tea in My Shelf.
           </p>
         </div>
       ) : (
         <ul className="space-y-2.5">
           {filtered.map((tea) => {
             const onShelf = hasTeaOnShelf(shelf, tea.name);
+            const brewTemp =
+              tempUnit === 'F'
+                ? `${cToF(tea.defaultBrew.waterTempC)}°F`
+                : `${tea.defaultBrew.waterTempC}°C`;
             return (
               <li
                 key={tea.id}
                 className="parlor-card flex items-start justify-between gap-3 rounded-2xl p-3.5 transition hover:border-rose/60"
               >
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-1.5">
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                     <h3 className="font-display text-[15px] font-semibold text-espresso">
                       {tea.name}
                     </h3>
-                    <span className="rounded-full bg-blush px-2 py-0.5 text-[10px] font-semibold text-espresso/85">
+                    <span className="text-[11px] font-medium text-rose-deep">
                       {tea.category}
                     </span>
                   </div>
                   <p className="mt-1 text-xs leading-relaxed text-cocoa">
                     {tea.description}
                   </p>
-                  <div className="mt-2 flex flex-wrap items-center gap-1">
-                    {tea.flavorNotes.map((note) => (
-                      <span
-                        key={note}
-                        className="rounded-full border border-border-soft bg-cream px-2 py-0.5 text-[10px] font-medium text-espresso/80"
-                      >
-                        {note}
-                      </span>
-                    ))}
-                    <span className="ml-auto text-[10px] font-medium text-cocoa/80">
-                      {tea.defaultBrew.waterTempC}°C ·{' '}
-                      {Math.round(tea.defaultBrew.steepSeconds / 60)}m
+                  <div className="mt-1.5 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-[11px]">
+                    <span className="text-espresso/75">
+                      {tea.flavorNotes.join(' · ')}
+                    </span>
+                    <span className="shrink-0 font-medium text-cocoa">
+                      {brewTemp} · {formatSteepDuration(tea.defaultBrew.steepSeconds, 'compact')}
                     </span>
                   </div>
                 </div>
@@ -212,7 +203,7 @@ export function BrowseTeas({
                       ? `Remove ${tea.name} from My Shelf`
                       : `Add ${tea.name} to My Shelf`
                   }
-                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border-[1.5px] transition active:scale-90 ${
+                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border transition active:scale-90 ${
                     onShelf
                       ? 'border-sage bg-sage text-parlor shadow-xs'
                       : 'border-terracotta/50 bg-blush-soft text-terracotta-dark hover:bg-terracotta hover:text-parlor'

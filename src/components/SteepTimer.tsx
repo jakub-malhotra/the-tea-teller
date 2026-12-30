@@ -1,12 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { BellRing, Pause, Play, RotateCcw, Thermometer } from 'lucide-react';
-import { playTeaChime } from '../lib/chime.ts';
+import { playTeaChime, unlockTeaChime } from '../lib/chime.ts';
 
 interface SteepTimerProps {
   waterTempC: number;
   waterTempF: number;
   steepSeconds: number;
   teaName: string;
+  tempUnit?: 'C' | 'F';
 }
 
 function formatDuration(totalSeconds: number): string {
@@ -27,34 +28,60 @@ export function SteepTimer({
   waterTempF,
   steepSeconds,
   teaName,
+  tempUnit = 'C',
 }: SteepTimerProps) {
   const [remaining, setRemaining] = useState(steepSeconds);
   const [running, setRunning] = useState(false);
   const [finished, setFinished] = useState(false);
 
-  // Reset cleanly whenever a new tea recommendation is loaded
+  const endTimeRef = useRef<number | null>(null);
+  const chimePlayedRef = useRef(false);
+
   useEffect(() => {
+    endTimeRef.current = null;
+    chimePlayedRef.current = false;
     setRemaining(steepSeconds);
     setRunning(false);
     setFinished(false);
   }, [steepSeconds, teaName]);
 
+  const syncRemaining = useCallback(() => {
+    const endTime = endTimeRef.current;
+    if (endTime === null) return;
+
+    const nextSeconds = Math.ceil((endTime - Date.now()) / 1000);
+    if (nextSeconds <= 0) {
+      endTimeRef.current = null;
+      setRemaining(0);
+      setRunning(false);
+      setFinished(true);
+      if (!chimePlayedRef.current) {
+        chimePlayedRef.current = true;
+        playTeaChime();
+      }
+      return;
+    }
+
+    setRemaining(nextSeconds);
+  }, []);
+
   useEffect(() => {
     if (!running) return;
-    const id = window.setInterval(() => {
-      setRemaining((prev) => {
-        if (prev <= 1) {
-          window.clearInterval(id);
-          setRunning(false);
-          setFinished(true);
-          playTeaChime();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-    return () => window.clearInterval(id);
-  }, [running]);
+    syncRemaining();
+
+    const intervalId = window.setInterval(syncRemaining, 250);
+    const handleVisibilityChange = () => {
+      if (document.visibilityState === 'visible') {
+        syncRemaining();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+
+    return () => {
+      window.clearInterval(intervalId);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+    };
+  }, [running, syncRemaining]);
 
   const progress =
     steepSeconds > 0
@@ -63,15 +90,37 @@ export function SteepTimer({
 
   function handleToggle() {
     if (finished) {
+      unlockTeaChime();
+      chimePlayedRef.current = false;
+      endTimeRef.current = Date.now() + steepSeconds * 1000;
       setRemaining(steepSeconds);
       setFinished(false);
       setRunning(true);
       return;
     }
-    setRunning((prev) => !prev);
+
+    if (running) {
+      if (endTimeRef.current !== null) {
+        const pausedRemaining = Math.max(
+          0,
+          Math.ceil((endTimeRef.current - Date.now()) / 1000),
+        );
+        setRemaining(pausedRemaining);
+      }
+      endTimeRef.current = null;
+      setRunning(false);
+      return;
+    }
+
+    unlockTeaChime();
+    chimePlayedRef.current = false;
+    endTimeRef.current = Date.now() + remaining * 1000;
+    setRunning(true);
   }
 
   function handleReset() {
+    endTimeRef.current = null;
+    chimePlayedRef.current = false;
     setRunning(false);
     setFinished(false);
     setRemaining(steepSeconds);
@@ -79,9 +128,9 @@ export function SteepTimer({
 
   return (
     <div
-      className={`rounded-2xl border-[1.5px] p-3.5 transition-colors ${
+      className={`rounded-2xl border p-3.5 transition-colors ${
         finished
-          ? 'border-terracotta bg-blush animate-timer-done'
+          ? 'animate-timer-done border-terracotta bg-blush'
           : 'border-border-warm bg-cream/90'
       }`}
     >
@@ -89,15 +138,22 @@ export function SteepTimer({
         <div className="flex items-center gap-1.5 text-xs font-semibold text-espresso">
           <Thermometer className="h-4 w-4 text-terracotta" />
           <span>
-            {waterTempC}°C <span className="text-cocoa/70">/</span> {waterTempF}°F
+            {tempUnit === 'F' ? (
+              <>
+                {waterTempF}°F <span className="text-cocoa/70">· {waterTempC}°C</span>
+              </>
+            ) : (
+              <>
+                {waterTempC}°C <span className="text-cocoa/70">· {waterTempF}°F</span>
+              </>
+            )}
           </span>
         </div>
         <span className="text-[11px] font-semibold uppercase tracking-wider text-cocoa">
-          {finished ? 'Ready to pour!' : 'Steep Timer'}
+          {finished ? 'Done' : 'Steep timer'}
         </span>
       </div>
 
-      {/* Countdown readout & progress bar */}
       <div className="mt-2.5 flex items-center justify-between gap-3">
         <div className="font-display text-3xl font-semibold tabular-nums tracking-tight text-espresso">
           {formatDuration(remaining)}
@@ -107,7 +163,7 @@ export function SteepTimer({
           <button
             type="button"
             onClick={handleToggle}
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl bg-terracotta px-3.5 text-xs font-semibold text-parlor shadow-xs transition hover:bg-terracotta-dark active:scale-95"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-xl bg-terracotta px-4 text-xs font-semibold text-parlor shadow-xs transition hover:bg-terracotta-dark active:scale-95"
           >
             {running ? (
               <>
@@ -117,7 +173,7 @@ export function SteepTimer({
             ) : (
               <>
                 <Play className="h-3.5 w-3.5" />
-                {finished ? 'Steep Again' : remaining < steepSeconds ? 'Resume' : 'Start'}
+                {finished ? 'Steep again' : remaining < steepSeconds ? 'Resume' : 'Start'}
               </>
             )}
           </button>
@@ -126,9 +182,9 @@ export function SteepTimer({
             type="button"
             onClick={handleReset}
             aria-label="Reset steep timer"
-            className="flex h-[40px] w-[40px] items-center justify-center rounded-xl border border-border-warm bg-parlor text-cocoa transition hover:bg-blush hover:text-espresso active:scale-95"
+            className="flex h-11 w-11 items-center justify-center rounded-xl border border-border-warm bg-parlor text-cocoa transition hover:bg-blush hover:text-espresso active:scale-95"
           >
-            <RotateCcw className="h-3.5 w-3.5" />
+            <RotateCcw className="h-4 w-4" />
           </button>
         </div>
       </div>
@@ -143,9 +199,9 @@ export function SteepTimer({
       </div>
 
       {finished && (
-        <div className="mt-2.5 flex items-center gap-2 rounded-xl bg-parlor/90 px-3 py-2 text-xs font-semibold text-espresso">
+        <div className="mt-2.5 flex items-center gap-2 text-xs font-semibold text-espresso">
           <BellRing className="h-4 w-4 shrink-0 text-terracotta" />
-          <span>Your {teaName} is perfectly steeped — enjoy every sip!</span>
+          <span>{teaName} is ready.</span>
         </div>
       )}
     </div>

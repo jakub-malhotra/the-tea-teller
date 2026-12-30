@@ -129,4 +129,31 @@ describe('fetchLiveWeather', () => {
     expect(data.context.weatherDescription).toBe('Clear skies');
     expect(data.weatherMood).toBe('sun');
   });
+
+  it('uses Open-Meteo current.time local hour for remote cities when provided', async () => {
+    const mockFetch = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        current: {
+          time: '2026-07-11T08:15',
+          temperature_2m: 22.0,
+          weather_code: 3,
+        },
+      }),
+    });
+
+    const data = await fetchLiveWeather(
+      {
+        latitude: 35.6762,
+        longitude: 139.6503,
+        locationName: 'Tokyo, Japan',
+        usedFallback: false,
+      },
+      new Date('2026-07-10T20:15:00'),
+      mockFetch as unknown as typeof fetch,
+    );
+
+    expect(data.context.timeOfDay).toBe('morning');
+    expect(data.context.weatherDescription).toBe('Overcast');
+  });
 });

@@ -1,4 +1,4 @@
-import { BookOpen, Compass, Sparkles } from 'lucide-react';
+import { BookOpen, Compass, Leaf } from 'lucide-react';
 
 export type AppTab = 'recommend' | 'shelf' | 'browse';
 
@@ -21,8 +21,8 @@ export function BottomNav({
   }> = [
     {
       id: 'recommend',
-      label: 'Tell Me',
-      icon: <Sparkles className="h-5 w-5" />,
+      label: 'Recommend',
+      icon: <Leaf className="h-5 w-5" />,
     },
     {
       id: 'shelf',
@@ -53,8 +53,8 @@ export function BottomNav({
               aria-current={active ? 'page' : undefined}
               className={`relative flex min-h-[50px] flex-col items-center justify-center gap-0.5 rounded-2xl px-2 py-1.5 text-[11px] font-semibold transition active:scale-95 ${
                 active
-                  ? 'bg-blush text-espresso shadow-xs border border-rose/40'
-                  : 'text-cocoa hover:bg-cream hover:text-espresso border border-transparent'
+                  ? 'border border-rose/40 bg-blush text-espresso'
+                  : 'border border-transparent text-cocoa hover:bg-cream hover:text-espresso'
               }`}
             >
               <span className="relative">

@@ -87,7 +87,7 @@ function localApiPlugin(mode: string): Plugin {
             res.setHeader('Content-Type', 'application/json');
             res.end(
               JSON.stringify({
-                error: 'The tea parlor hit an unexpected snag. Please try again.',
+                error: 'Something went wrong on the server. Please try again.',
               }),
             );
           }

@@ -1,4 +1,4 @@
-import { Coffee, Flame, Leaf, Snowflake, Sparkles, BookOpen } from 'lucide-react';
+import { Flame, Snowflake } from 'lucide-react';
 import type {
   CaffeinePref,
   SourceMode,
@@ -33,13 +33,13 @@ function SegmentedRow<T extends string>({
 }) {
   return (
     <div>
-      <span className="mb-1.5 block px-1 text-[11px] font-bold uppercase tracking-[0.14em] text-cocoa">
+      <span className="mb-1.5 block px-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-cocoa">
         {label}
       </span>
       <div
         role="radiogroup"
         aria-label={label}
-        className="flex gap-1.5 rounded-2xl border-[1.5px] border-border-warm bg-blush-soft/90 p-1"
+        className="flex gap-1 rounded-2xl bg-blush/75 p-1"
       >
         {options.map((opt) => {
           const active = value === opt.value;
@@ -50,10 +50,10 @@ function SegmentedRow<T extends string>({
               role="radio"
               aria-checked={active}
               onClick={() => onChange(opt.value)}
-              className={`flex min-h-[42px] flex-1 items-center justify-center gap-1 rounded-xl px-2 text-xs font-semibold transition-all duration-150 active:scale-[0.97] ${
+              className={`flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-xl px-2 text-xs font-semibold transition-all duration-150 active:scale-[0.97] ${
                 active
                   ? 'bg-espresso text-parlor shadow-[var(--shadow-pill)]'
-                  : 'text-espresso/75 hover:bg-parlor/70 hover:text-espresso'
+                  : 'text-espresso/75 hover:bg-parlor/60 hover:text-espresso'
               }`}
             >
               {opt.icon}
@@ -82,16 +82,12 @@ export function PreferenceControls({
       aria-label="Tea preferences"
     >
       <SegmentedRow<TempPref>
-        label="Serving Temperature"
+        label="Temperature"
         value={tempPref}
         onChange={onChangeTemp}
         options={[
           { value: 'hot', label: 'Hot', icon: <Flame className="h-3.5 w-3.5" /> },
-          {
-            value: 'auto',
-            label: 'Auto',
-            icon: <Sparkles className="h-3.5 w-3.5" />,
-          },
+          { value: 'auto', label: 'Auto' },
           {
             value: 'iced',
             label: 'Iced',
@@ -101,7 +97,7 @@ export function PreferenceControls({
       />
 
       <SegmentedRow<CaffeinePref>
-        label="Caffeine Mood"
+        label="Caffeine"
         value={caffeinePref}
         onChange={onChangeCaffeine}
         options={[
@@ -113,38 +109,26 @@ export function PreferenceControls({
       />
 
       <SegmentedRow<SourceMode>
-        label="Where to Pour From"
+        label="Source"
         value={mode}
         onChange={onChangeMode}
         options={[
-          {
-            value: 'shelf',
-            label: `My Shelf (${shelfCount})`,
-            icon: <BookOpen className="h-3.5 w-3.5" />,
-          },
-          {
-            value: 'explore',
-            label: 'Explore All',
-            icon: <Coffee className="h-3.5 w-3.5" />,
-          },
+          { value: 'shelf', label: `My Shelf (${shelfCount})` },
+          { value: 'explore', label: 'Explore All' },
         ]}
       />
 
       {mode === 'shelf' && shelfCount === 0 && (
-        <div className="parlor-paper-inset flex items-center justify-between gap-3 rounded-2xl px-3.5 py-2.5">
-          <div className="flex items-start gap-2">
-            <Leaf className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
-            <p className="text-xs leading-relaxed text-espresso/85">
-              Your tea shelf is empty right now. Add a few favorites to pour
-              strictly from home!
-            </p>
-          </div>
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-blush-soft px-3.5 py-2.5">
+          <p className="text-xs leading-relaxed text-espresso/85">
+            Your shelf is empty. Add teas you have at home to pick from them.
+          </p>
           <button
             type="button"
             onClick={onOpenBrowse}
-            className="shrink-0 rounded-xl bg-terracotta px-3 py-1.5 text-[11px] font-semibold text-parlor transition hover:bg-terracotta-dark"
+            className="min-h-[44px] shrink-0 rounded-xl bg-terracotta px-3.5 text-xs font-semibold text-parlor transition hover:bg-terracotta-dark active:scale-95"
           >
-            Add Teas
+            Add teas
           </button>
         </div>
       )}
